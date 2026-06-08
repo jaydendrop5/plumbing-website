@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ADM Plumbing Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0b1f3a;
+    --blue:   #1251a3;
+    --sky:    #3b82f6;
+    --accent: #f59e0b;
+    --light:  #f0f6ff;
+    --white:  #ffffff;
+    --grey:   #6b7280;
+    --border: #dce8f8;
+    --radius: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 6vw;
+    background: rgba(11,31,58,.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    transition: background .3s;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--sky), var(--accent));
+    border-radius: 10px;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .logo-icon svg { width: 22px; height: 22px; fill: white; }
+  .logo-text { color: white; font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
+  .logo-text span { display: block; font-family: 'DM Sans', sans-serif; font-size: .65rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,.8); text-decoration: none; font-size: .9rem; font-weight: 500; letter-spacing: .02em; transition: color .2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent); color: var(--navy); border: none; border-radius: 50px;
+    padding: 10px 24px; font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(245,158,11,.4); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+    padding: 120px 6vw 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 65% 50%, rgba(18,81,163,.35) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(59,130,246,.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.3);
+    border-radius: 50px; padding: 6px 16px; margin-bottom: 28px;
+    color: var(--accent); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+    font-weight: 900; color: white; line-height: 1.1;
+    margin-bottom: 22px;
+    animation: fadeUp .8s .1s ease both;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+
+  .hero p {
+    color: rgba(255,255,255,.65); font-size: 1.05rem; line-height: 1.75; max-width: 480px;
+    margin-bottom: 40px;
+    animation: fadeUp .8s .2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp .8s .3s ease both;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--sky), var(--blue));
+    color: white; border: none; border-radius: 50px;
+    padding: 15px 36px; font-family: 'DM Sans', sans-serif;
+    font-size: .95rem; font-weight: 600; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 28px rgba(59,130,246,.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(59,130,246,.5); }
+  .btn-outline {
+    background: transparent; color: white;
+    border: 1.5px solid rgba(255,255,255,.3); border-radius: 50px;
+    padding: 14px 32px; font-family: 'DM Sans', sans-serif;
+    font-size: .95rem; font-weight: 500; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: background .2s, border-color .2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.6); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 52px;
+    animation: fadeUp .8s .4s ease both;
+  }
+  .stat { border-left: 2px solid rgba(245,158,11,.4); padding-left: 16px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: white; }
+  .stat-label { font-size: .78rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+
+  /* Hero image / illustration */
+  .hero-visual {
+    position: relative; z-index: 2; display: flex; justify-content: center; align-items: center;
+    animation: fadeIn 1.2s .2s ease both;
+  }
+  .hero-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 28px;
+    overflow: hidden;
+    width: 100%; max-width: 480px;
+    box-shadow: 0 40px 80px rgba(0,0,0,.5);
+  }
+  .hero-image-area {
+    width: 100%; height: 340px;
+    background: linear-gradient(160deg, #1a3a6b 0%, #0d2a50 60%, #071a36 100%);
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  /* SVG plumbing illustration */
+  .plumb-svg { width: 280px; opacity: .9; }
+
+  .hero-card-footer {
+    padding: 22px 26px; display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,.07);
+  }
+  .card-status { display: flex; align-items: center; gap: 10px; }
+  .status-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+  .card-status span { color: rgba(255,255,255,.75); font-size: .85rem; }
+  .card-phone { color: var(--accent); font-weight: 600; font-size: .9rem; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 22px 6vw;
+    display: flex; align-items: center; justify-content: center; gap: 4rem; flex-wrap: wrap;
+  }
+  .trust-item { display: flex; align-items: center; gap: 10px; color: var(--grey); font-size: .85rem; font-weight: 500; }
+  .trust-item svg { color: var(--sky); flex-shrink: 0; }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 100px 6vw; }
+  .section-tag {
+    display: inline-block; background: rgba(18,81,163,.09); color: var(--blue);
+    border-radius: 50px; padding: 5px 16px; font-size: .75rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+    line-height: 1.2; color: var(--navy); margin-bottom: 16px;
+  }
+  .section-sub { color: var(--grey); font-size: 1.05rem; line-height: 1.7; max-width: 560px; }
+
+  /* ── SERVICES ── */
+  #services { background: white; }
+  .services-header { text-align: center; margin-bottom: 64px; }
+  .services-header .section-sub { margin: 0 auto; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .service-card {
+    border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 36px 30px;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    cursor: default; position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--sky), var(--accent));
+    transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(18,81,163,.1); border-color: var(--sky); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .svc-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: var(--light); display: grid; place-items: center; margin-bottom: 22px;
+    font-size: 1.6rem;
+  }
+  .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: var(--navy); }
+  .service-card p { font-size: .9rem; color: var(--grey); line-height: 1.65; }
+
+  /* ── WHY US ── */
+  #about { background: var(--navy); position: relative; overflow: hidden; }
+  #about::before {
+    content: '';
+    position: absolute; top: -120px; right: -120px; width: 500px; height: 500px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(59,130,246,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-img {
+    width: 100%; border-radius: 24px; overflow: hidden;
+    background: linear-gradient(160deg, #1a3a6b, #0d2247);
+    height: 460px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 30px 70px rgba(0,0,0,.4);
+  }
+  .about-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--accent); border-radius: 18px; padding: 20px 24px; text-align: center;
+    box-shadow: 0 10px 30px rgba(245,158,11,.4);
+  }
+  .about-badge .num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--navy); line-height: 1; }
+  .about-badge .lbl { font-size: .7rem; font-weight: 600; color: rgba(11,31,58,.7); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+
+  .about-content .section-title { color: white; }
+  .about-content .section-sub { color: rgba(255,255,255,.6); }
+  .about-features { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+  .feat {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px; transition: background .2s;
+  }
+  .feat:hover { background: rgba(255,255,255,.07); }
+  .feat-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .feat h4 { color: white; font-size: .95rem; font-weight: 600; margin-bottom: 4px; }
+  .feat p { color: rgba(255,255,255,.5); font-size: .85rem; line-height: 1.5; }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--light); }
+  .reviews-header { text-align: center; margin-bottom: 60px; }
+  .stars-row {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin-bottom: 10px;
+  }
+  .star { color: var(--accent); font-size: 1.3rem; }
+  .overall-score { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: var(--navy); }
+  .overall-label { color: var(--grey); font-size: .9rem; margin-top: 4px; }
+
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .review-card {
+    background: white; border-radius: var(--radius); padding: 30px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(18,81,163,.05);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .review-card:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(18,81,163,.1); }
+  .review-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+  .review-stars .star { font-size: 1rem; }
+  .review-text { color: var(--navy); font-size: .93rem; line-height: 1.7; margin-bottom: 22px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700; font-size: 1rem; color: white; flex-shrink: 0;
+  }
+  .reviewer-info strong { display: block; font-size: .9rem; color: var(--navy); }
+  .reviewer-info span { font-size: .78rem; color: var(--grey); }
+  .verified { font-size: .72rem; color: #22c55e; font-weight: 600; margin-top: 2px; display: block; }
+
+  /* ── BOOKING ── */
+  #booking { background: white; }
+  .booking-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 70px; align-items: start; }
+  .booking-info .section-title { margin-bottom: 14px; }
+  .booking-info .section-sub { margin-bottom: 36px; }
+  .contact-items { display: flex; flex-direction: column; gap: 18px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 20px; background: var(--light); border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .contact-item .c-icon { font-size: 1.4rem; }
+  .contact-item strong { display: block; font-size: .88rem; color: var(--navy); }
+  .contact-item span { font-size: .82rem; color: var(--grey); }
+
+  /* Form */
+  .booking-form {
+    background: var(--navy); border-radius: 24px; padding: 40px 36px;
+    box-shadow: 0 30px 70px rgba(11,31,58,.15);
+  }
+  .booking-form h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem; color: white; margin-bottom: 6px;
+  }
+  .booking-form > p { color: rgba(255,255,255,.5); font-size: .85rem; margin-bottom: 30px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .form-group label { color: rgba(255,255,255,.75); font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px; padding: 13px 16px;
+    color: white; font-family: 'DM Sans', sans-serif; font-size: .9rem;
+    outline: none; transition: border-color .2s, background .2s;
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,.3); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--sky); background: rgba(255,255,255,.1); }
+  .form-group select option { background: var(--navy); color: white; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .submit-btn {
+    width: 100%; background: linear-gradient(135deg, var(--sky), var(--blue));
+    color: white; border: none; border-radius: 50px; padding: 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer;
+    transition: transform .2s, box-shadow .2s; margin-top: 6px;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(59,130,246,.5); }
+  .submit-btn:active { transform: translateY(0); }
+
+  /* Success message */
+  .success-msg {
+    display: none; text-align: center; padding: 30px 20px;
+    color: white;
+  }
+  .success-msg .tick { font-size: 3rem; margin-bottom: 14px; }
+  .success-msg h4 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px; }
+  .success-msg p { color: rgba(255,255,255,.6); font-size: .9rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #06111f; color: rgba(255,255,255,.5);
+    padding: 60px 6vw 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 48px; }
+  .footer-brand p { font-size: .88rem; line-height: 1.75; margin-top: 16px; max-width: 300px; color: rgba(255,255,255,.45); }
+  .footer-col h4 { color: white; font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 18px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,.45); text-decoration: none; font-size: .88rem; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--accent); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.07); padding-top: 28px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: .82rem; }
+  .footer-bottom a { color: var(--accent); text-decoration: none; }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.4; } }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    .hero { grid-template-columns:1fr; padding-top:100px; }
+    .hero-visual { display:none; }
+    .about-grid { grid-template-columns:1fr; }
+    .booking-wrapper { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    .form-row { grid-template-columns:1fr; }
+    .nav-links { display:none; }
+  }
+  @media(max-width:600px){
+    nav { padding:14px 5vw; }
+    .hero { padding:90px 5vw 60px; }
+    section { padding:70px 5vw; }
+    .trust-bar { gap:1.5rem; }
+    .hero-stats { gap:1.5rem; }
+    .footer-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 3h2v2H3V3zm0 4h2v2H3V7zm4-4h2v2H7V3zm0 4h2v2H7V7zm4 8a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm4 2h6v2h-6v-2zm0-4h4v2h-4v-2zm0-4h4v2h-4V9zm2-6h4v2h-4V3z"/></svg>
+    </div>
+    <div class="logo-text">ADM Plumbing<span>Services</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#booking">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Trusted & Licensed Plumbers</div>
+    <h1>Expert Plumbing.<br/><em>Done Right.</em><br/>Every Time.</h1>
+    <p>From emergency leaks to full bathroom renovations, ADM Plumbing Services delivers fast, reliable, and affordable solutions — backed by over 15 years of experience.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"/></svg>
+        Book a Job
+      </a>
+      <a href="tel:0800123456" class="btn-outline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.45 4.33a1 1 0 0 1-.27 1.05l-1.83 1.83a16 16 0 0 0 6.47 6.47l1.83-1.83a1 1 0 0 1 1.05-.27l4.33 1.45a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+        0800 123 456
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">2,400+</div><div class="stat-label">Jobs Completed</div></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-image-area">
+        <!-- Animated SVG plumbing illustration -->
+        <svg class="plumb-svg" viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Pipes -->
+          <rect x="30" y="100" width="80" height="14" rx="7" fill="#3b82f6" opacity=".8"/>
+          <rect x="170" y="100" width="80" height="14" rx="7" fill="#3b82f6" opacity=".8"/>
+          <rect x="133" y="40" width="14" height="74" rx="7" fill="#3b82f6" opacity=".8"/>
+          <rect x="133" y="126" width="14" height="74" rx="7" fill="#3b82f6" opacity=".8"/>
+          <!-- Elbow connectors -->
+          <circle cx="133" cy="107" r="22" fill="#1251a3"/>
+          <circle cx="133" cy="107" r="14" fill="#0b1f3a"/>
+          <circle cx="133" cy="107" r="7" fill="#3b82f6"/>
+          <!-- Pipe caps -->
+          <rect x="24" y="96" width="14" height="22" rx="4" fill="#f59e0b"/>
+          <rect x="242" y="96" width="14" height="22" rx="4" fill="#f59e0b"/>
+          <rect x="126" y="24" width="22" height="18" rx="4" fill="#f59e0b"/>
+          <rect x="126" y="198" width="22" height="18" rx="4" fill="#f59e0b"/>
+          <!-- Drips animated -->
+          <circle cx="140" cy="205" r="3" fill="#60a5fa" opacity=".7">
+            <animate attributeName="cy" from="205" to="230" dur="1.4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from=".7" to="0" dur="1.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="133" cy="216" r="2" fill="#60a5fa" opacity=".5">
+            <animate attributeName="cy" from="216" to="238" dur="1.8s" begin=".6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from=".5" to="0" dur="1.8s" begin=".6s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Wrench icon -->
+          <g transform="translate(198,42) rotate(-35,20,20)">
+            <rect x="16" y="4" width="8" height="28" rx="4" fill="#94a3b8"/>
+            <circle cx="20" cy="6" r="7" fill="#64748b"/>
+            <circle cx="20" cy="6" r="4" fill="#0b1f3a"/>
+          </g>
+          <!-- Check badge -->
+          <circle cx="56" cy="60" r="22" fill="#22c55e" opacity=".15"/>
+          <circle cx="56" cy="60" r="16" fill="#22c55e" opacity=".25"/>
+          <circle cx="56" cy="60" r="10" fill="#22c55e"/>
+          <polyline points="50,60 54,64 62,55" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="hero-card-footer">
+        <div class="card-status">
+          <div class="status-dot"></div>
+          <span>Available today · Fast Response</span>
+        </div>
+        <span class="card-phone">📞 0800 123 456</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST BAR ══ -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg width="18" height="18" fill="none" stroke="#3b82f6" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622C17.176 19.29 21 14.591 21 9c0-1.124-.16-2.213-.455-3.237-.07-.245-.145-.488-.227-.727z"/></svg>
+    Licensed & Insured
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" fill="none" stroke="#3b82f6" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    24/7 Emergency Call-Out
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" fill="none" stroke="#3b82f6" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 0v18M19 3v18M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+    Upfront Fixed Pricing
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" fill="none" stroke="#3b82f6" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Workmanship Guarantee
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" fill="none" stroke="#3b82f6" stroke-width="2.2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Friendly, Vetted Team
+  </div>
+</div>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-tag reveal">What We Do</div>
+    <h2 class="section-title reveal">Complete Plumbing Solutions</h2>
+    <p class="section-sub reveal">From dripping taps to full system installs — no job is too big or too small for the ADM team.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="svc-icon">🚨</div>
+      <h3>Emergency Repairs</h3>
+      <p>Burst pipes, severe leaks, or blocked drains — we respond fast, day or night, to get your home back to normal quickly and safely.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="svc-icon">🛁</div>
+      <h3>Bathroom Installations</h3>
+      <p>Full bathroom renovations and new installs. We handle everything from baths and showers to toilets, sinks, and tiling coordination.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="svc-icon">🔧</div>
+      <h3>Leak Detection & Fix</h3>
+      <p>Modern diagnostic tools to locate hidden leaks behind walls or underground, then repair them cleanly with minimal disruption to your property.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="svc-icon">🔥</div>
+      <h3>Boiler & Hot Water</h3>
+      <p>Hot water system servicing, boiler installations, cylinder replacements, and thermostat upgrades to keep your hot water flowing reliably.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="svc-icon">🏠</div>
+      <h3>General Maintenance</h3>
+      <p>Preventative servicing and routine maintenance to extend the life of your plumbing systems and avoid costly emergency repairs down the track.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="svc-icon">🌿</div>
+      <h3>Drain Unblocking</h3>
+      <p>Stubborn blocked sinks, showers, and outdoor drains cleared using professional-grade equipment — no mess, no fuss, guaranteed flow.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ══ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <div class="about-img">
+        <svg viewBox="0 0 320 320" width="300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Stylized plumber silhouette + tools -->
+          <circle cx="160" cy="100" r="36" fill="#3b82f6" opacity=".3"/>
+          <circle cx="160" cy="100" r="24" fill="#3b82f6" opacity=".5"/>
+          <!-- Body -->
+          <rect x="136" y="132" width="48" height="72" rx="12" fill="#1e3a5f"/>
+          <!-- Arms -->
+          <rect x="100" y="136" width="38" height="16" rx="8" fill="#1e3a5f" transform="rotate(-20 100 136)"/>
+          <rect x="182" y="136" width="38" height="16" rx="8" fill="#1e3a5f" transform="rotate(20 220 136)"/>
+          <!-- Legs -->
+          <rect x="138" y="198" width="20" height="50" rx="10" fill="#0d2a50"/>
+          <rect x="162" y="198" width="20" height="50" rx="10" fill="#0d2a50"/>
+          <!-- Toolbox -->
+          <rect x="88" y="220" width="56" height="40" rx="8" fill="#f59e0b"/>
+          <rect x="104" y="216" width="24" height="10" rx="5" fill="#d97706"/>
+          <rect x="92" y="238" width="48" height="3" rx="1.5" fill="#d97706"/>
+          <!-- Wrench in hand -->
+          <g transform="translate(220,170) rotate(-30)">
+            <rect x="0" y="-4" width="40" height="8" rx="4" fill="#94a3b8"/>
+            <circle cx="40" cy="0" r="8" fill="#64748b"/>
+            <circle cx="40" cy="0" r="5" fill="#1e3a5f"/>
+          </g>
+          <!-- Water drops -->
+          <ellipse cx="70" cy="150" rx="7" ry="10" fill="#60a5fa" opacity=".6">
+            <animate attributeName="cy" values="150;180;150" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".6;0;.6" dur="2s" repeatCount="indefinite"/>
+          </ellipse>
+          <ellipse cx="250" cy="165" rx="5" ry="8" fill="#60a5fa" opacity=".5">
+            <animate attributeName="cy" values="165;195;165" dur="2.5s" begin=".5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".5;0;.5" dur="2.5s" begin=".5s" repeatCount="indefinite"/>
+          </ellipse>
+        </svg>
+      </div>
+      <div class="about-badge">
+        <div class="num">15+</div>
+        <div class="lbl">Years of<br/>Excellence</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <div class="section-tag" style="background:rgba(245,158,11,.15);color:var(--accent);">Why Choose ADM</div>
+      <h2 class="section-title reveal">Plumbing Done With<br/>Pride & Precision</h2>
+      <p class="section-sub reveal">ADM Plumbing Services was built on a simple belief: every customer deserves honest work, fair prices, and a plumber who treats your home as their own.</p>
+      <div class="about-features">
+        <div class="feat reveal">
+          <div class="feat-icon">⚡</div>
+          <div>
+            <h4>Rapid Response</h4>
+            <p>We're on-call 24/7 for emergencies and always aim to arrive within 60 minutes in our service area.</p>
+          </div>
+        </div>
+        <div class="feat reveal">
+          <div class="feat-icon">💰</div>
+          <div>
+            <h4>No Hidden Costs</h4>
+            <p>You'll always know the price before we start. No call-out fees, no surprise invoices — ever.</p>
+          </div>
+        </div>
+        <div class="feat reveal">
+          <div class="feat-icon">🏆</div>
+          <div>
+            <h4>Quality Guaranteed</h4>
+            <p>All work is backed by our 12-month workmanship guarantee. If something isn't right, we'll fix it free.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══ -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div class="section-tag reveal">Customer Reviews</div>
+    <div class="stars-row reveal">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+    </div>
+    <div class="overall-score reveal">4.9 / 5</div>
+    <p class="overall-label reveal">Based on 312 verified reviews</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="review-text">"ADM were at my house within 45 minutes of calling. The plumber was professional, explained everything clearly, and had the burst pipe fixed in under an hour. Absolutely brilliant service — will never use anyone else."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:linear-gradient(135deg,#3b82f6,#1e40af)">S</div>
+        <div class="reviewer-info">
+          <strong>Sarah Mitchell</strong>
+          <span>Homeowner · Auckland</span>
+          <span class="verified">✔ Verified Customer</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="review-text">"Used ADM to install a completely new bathroom. From the first quote to the final tidy-up, every step was smooth. The workmanship is outstanding and the price was very fair. Highly recommend!"</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)">J</div>
+        <div class="reviewer-info">
+          <strong>James Tukua</strong>
+          <span>Property Owner · Wellington</span>
+          <span class="verified">✔ Verified Customer</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="review-text">"Called at 11pm with a serious water leak. The after-hours team arrived quickly, fixed the issue, and were so respectful of our home. Morning crew followed up to ensure everything was perfect. 10/10 experience."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:linear-gradient(135deg,#22c55e,#15803d)">P</div>
+        <div class="reviewer-info">
+          <strong>Priya Sharma</strong>
+          <span>Tenant · Christchurch</span>
+          <span class="verified">✔ Verified Customer</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="review-text">"Fixed our blocked drain that another company said would need major excavation work. ADM diagnosed it differently, used a camera, cleared it in two hours and saved us thousands. Genuinely incredible."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">M</div>
+        <div class="reviewer-info">
+          <strong>Michael O'Brien</strong>
+          <span>Business Owner · Hamilton</span>
+          <span class="verified">✔ Verified Customer</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="review-text">"Replaced our hot water cylinder and serviced the whole system. On time, no mess, super friendly. The online booking system was also really easy to use. Would absolutely use ADM again."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:linear-gradient(135deg,#ec4899,#be185d)">L</div>
+        <div class="reviewer-info">
+          <strong>Linda Chen</strong>
+          <span>Homeowner · Tauranga</span>
+          <span class="verified">✔ Verified Customer</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="review-text">"Honest, thorough and no upselling. The plumber came in, diagnosed the issue accurately, fixed only what needed fixing, and gave solid advice for the future. Exactly what you want from a tradie."</p>
+      <div class="reviewer">
+        <div class="avatar" style="background:linear-gradient(135deg,#14b8a6,#0f766e)">R</div>
+        <div class="reviewer-info">
+          <strong>Raj Patel</strong>
+          <span>Landlord · Dunedin</span>
+          <span class="verified">✔ Verified Customer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BOOKING ══ -->
+<section id="booking">
+  <div class="booking-wrapper">
+    <div class="booking-info">
+      <div class="section-tag reveal">Get in Touch</div>
+      <h2 class="section-title reveal">Book Your<br/>Plumber Today</h2>
+      <p class="section-sub reveal">Fill out the form and we'll confirm your booking within 2 hours. Emergency? Call us directly — we're available 24/7.</p>
+      <div class="contact-items reveal">
+        <div class="contact-item">
+          <span class="c-icon">📞</span>
+          <div><strong>Call Us Anytime</strong><span>0800 123 456 — Available 24/7</span></div>
+        </div>
+        <div class="contact-item">
+          <span class="c-icon">📧</span>
+          <div><strong>Email</strong><span>hello@admplumbing.co.nz</span></div>
+        </div>
+        <div class="contact-item">
+          <span class="c-icon">📍</span>
+          <div><strong>Service Area</strong><span>Auckland, Wellington, Christchurch & surrounds</span></div>
+        </div>
+        <div class="contact-item">
+          <span class="c-icon">🕐</span>
+          <div><strong>Office Hours</strong><span>Mon–Sat 7am–7pm · Emergencies 24/7</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form reveal" id="bookingFormWrap">
+      <h3>Request a Booking</h3>
+      <p>We'll confirm your appointment via email or phone.</p>
+
+      <div id="formContent">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="021 000 0000" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="john@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Required</label>
+          <select id="service">
+            <option value="" disabled selected>Select a service…</option>
+            <option>Emergency Repair</option>
+            <option>Bathroom Installation</option>
+            <option>Leak Detection & Fix</option>
+            <option>Boiler / Hot Water System</option>
+            <option>General Maintenance</option>
+            <option>Drain Unblocking</option>
+            <option>Other / Not Sure</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date" id="pdate" />
+          </div>
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <select id="ptime">
+              <option value="" disabled selected>Select time…</option>
+              <option>Morning (7am – 12pm)</option>
+              <option>Afternoon (12pm – 5pm)</option>
+              <option>Evening (5pm – 7pm)</option>
+              <option>ASAP – Emergency</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" id="address" placeholder="123 Main Street, Auckland" />
+        </div>
+        <div class="form-group">
+          <label>Describe the Issue <span style="opacity:.4;font-size:.75rem;text-transform:none;letter-spacing:0">(optional)</span></label>
+          <textarea id="notes" placeholder="Tell us what's happening — as much detail as you like…"></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitBooking()">Confirm Booking Request →</button>
+      </div>
+
+      <div class="success-msg" id="successMsg">
+        <div class="tick">✅</div>
+        <h4>Booking Request Received!</h4>
+        <p>Thanks! We'll be in touch within 2 hours to confirm your appointment. Check your email for a summary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="margin-bottom:0">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M3 3h2v2H3V3zm0 4h2v2H3V7zm4-4h2v2H7V3zm0 4h2v2H7V7zm4 8a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0-2a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm4 2h6v2h-6v-2zm0-4h4v2h-4v-2zm0-4h4v2h-4V9zm2-6h4v2h-4V3z"/></svg>
+        </div>
+        <div class="logo-text" style="color:white;">ADM Plumbing<span>Services</span></div>
+      </a>
+      <p>Delivering honest, high-quality plumbing services across New Zealand since 2009. Your home, our commitment.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Emergency Repairs</a></li>
+        <li><a href="#services">Bathroom Installs</a></li>
+        <li><a href="#services">Leak Detection</a></li>
+        <li><a href="#services">Boiler & Hot Water</a></li>
+        <li><a href="#services">Drain Unblocking</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About ADM</a></li>
+        <li><a href="#reviews">Customer Reviews</a></li>
+        <li><a href="#booking">Book a Job</a></li>
+        <li><a href="tel:0800123456">0800 123 456</a></li>
+        <li><a href="mailto:hello@admplumbing.co.nz">hello@admplumbing.co.nz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 ADM Plumbing Services Ltd. All rights reserved.</p>
+    <p>Licensed Master Plumber · NZ Reg. PL12345 · <a href="#">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<script>
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const delay = (Array.from(entry.target.parentElement?.children || []).indexOf(entry.target)) * 80;
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Booking form ──
+  function submitBooking() {
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const service = document.getElementById('service').value;
+    const address = document.getElementById('address').value.trim();
+
+    if (!fname || !lname || !phone || !email || !service || !address) {
+      // Shake effect on empty fields
+      const fields = [
+        {id:'fname',val:fname},{id:'lname',val:lname},{id:'phone',val:phone},
+        {id:'email',val:email},{id:'service',val:service},{id:'address',val:address}
+      ];
+      fields.forEach(f => {
+        if (!f.val) {
+          const el = document.getElementById(f.id);
+          el.style.borderColor = '#ef4444';
+          el.style.animation = 'shake .4s ease';
+          setTimeout(() => { el.style.animation=''; el.style.borderColor=''; }, 1500);
+        }
+      });
+      return;
+    }
+
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  // Set min date to today
+  const dateInput = document.getElementById('pdate');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+  dateInput.value = today;
+
+  // Shake animation
+  const style = document.createElement('style');
+  style.textContent = `@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}`;
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
